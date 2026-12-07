@@ -9,6 +9,7 @@ services:
     environment:
       USER_UID: 1000
       USER_GID: 1000
+      TZ: Europe/Berlin
       GITEA__database__DB_TYPE: postgres
       GITEA__database__HOST: postgres:5432
       GITEA__database__NAME: ${DB_NAME}
@@ -29,7 +30,6 @@ services:
       GITEA__lfs__MAX_FILE_SIZE: 0
     volumes:
       - /mnt/Jannik-Cloud-Volume-01/gitea:/data
-      - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
     healthcheck:
       test: ["CMD", "curl", "-f", "http://127.0.0.1:3000/api/healthz"]
