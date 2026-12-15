@@ -1,6 +1,6 @@
 services:
   deezer:
-    image: kmille2/deezer-downloader:latest
+    image: kmille2/deezer-downloader:v2.15.0-alpine3.24
     container_name: deezer
     restart: unless-stopped
     ports:
