@@ -11,6 +11,9 @@ search:
   safe_search: 0
   autocomplete: "google"
   default_lang: "en"
+  formats:
+    - html
+    - json
 
 server:
   secret_key: "GENERATED_AT_RUNTIME"
@@ -18,7 +21,7 @@ server:
   port: 8080
   base_url: "https://go.orfel.de/"
   image_proxy: true
-  limiter: true
+  limiter: false
 
 ui:
   static_use_hash: true

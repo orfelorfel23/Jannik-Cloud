@@ -1,53 +1,104 @@
 model_list:
-  # ── OpenAI (commented out — uncomment when you have an API key) ──────────────
-  # - model_name: gpt-4o
-  #   litellm_params:
-  #     model: openai/gpt-4o
-  #     api_key: os.environ/OPENAI_API_KEY
-  #
-  # - model_name: gpt-4o-mini
-  #   litellm_params:
-  #     model: openai/gpt-4o-mini
-  #     api_key: os.environ/OPENAI_API_KEY
-
-  # ── Google Gemini (free tier) ────────────────────────────────────────────────
-  - model_name: Gemini-2.5-Pro-Preview
+  # ── Google Gemini (direct free tier, verified HTTP 200) ──────────────────────
+  - model_name: Gemini-3.8-Flash
     litellm_params:
-      model: gemini/gemini-2.5-pro-preview-05-06
+      model: gemini/gemini-3.8-flash
       api_key: os.environ/GEMINI_API_KEY
 
-  - model_name: Gemini-2.5-Flash-preview
+  - model_name: Gemini-3.1-Flash-Lite
     litellm_params:
-      model: gemini/gemini-2.5-flash-preview-04-17
+      model: gemini/gemini-3.1-flash-lite
       api_key: os.environ/GEMINI_API_KEY
 
-  - model_name: Gemini-2.0-Flash
+  - model_name: Gemini-3-Flash-Preview
     litellm_params:
-      model: gemini/gemini-2.0-flash
+      model: gemini/gemini-3-flash-preview
       api_key: os.environ/GEMINI_API_KEY
 
-  - model_name: gemini-2.0-flash-lite
+  # ── Claude / Anthropic (via Poe, verified HTTP 200) ──────────────────────────
+  - model_name: Poe-Claude-Opus-4.8
     litellm_params:
-      model: gemini/gemini-2.0-flash-lite
-      api_key: os.environ/GEMINI_API_KEY
+      model: poe/claude-opus-4.8
+      api_key: os.environ/POE_API_KEY
 
-  # ── Minimax (Token Plan Plus — api.minimax.io, API key only) ─────────────────
-  - model_name: Minimax-M2.7
-    litellm_params:
-      model: openai/MiniMax-M2.7
-      api_base: https://api.minimax.io/v1
-      api_key: os.environ/MINIMAX_API_KEY
-
-  # ── Poe ──────────────────────────────────────────────────────────────────────
-  # Key models listed here; LibreChat fetches the full list via fetch:true
   - model_name: Poe-Claude-Opus-4.7
     litellm_params:
       model: poe/Claude-Opus-4.7
       api_key: os.environ/POE_API_KEY
 
-  - model_name: Poe-GPT-5.5-Pro
+  - model_name: Poe-Claude-Sonnet-5.5
     litellm_params:
-      model: poe/GPT-5.5-Pro
+      model: poe/claude-sonnet-5.5
+      api_key: os.environ/POE_API_KEY
+
+  - model_name: Poe-Claude-Haiku-5.5
+    litellm_params:
+      model: poe/claude-haiku-5.5
+      api_key: os.environ/POE_API_KEY
+
+  # ── OpenAI GPT & Codex (via Poe, verified HTTP 200) ──────────────────────────
+  - model_name: Poe-GPT-5.4
+    litellm_params:
+      model: poe/gpt-5.4
+      api_key: os.environ/POE_API_KEY
+
+  - model_name: Poe-GPT-5.4-Pro
+    litellm_params:
+      model: poe/gpt-5.4-pro
+      api_key: os.environ/POE_API_KEY
+
+  - model_name: Poe-GPT-5.4-Mini
+    litellm_params:
+      model: poe/gpt-5.4-mini
+      api_key: os.environ/POE_API_KEY
+
+  - model_name: Poe-GPT-5.3-Codex
+    litellm_params:
+      model: poe/gpt-5.3-codex
+      api_key: os.environ/POE_API_KEY
+
+  # ── Google Gemini (via Poe, no free-tier quota limit, verified HTTP 200) ─────
+  - model_name: Poe-Gemini-3.1-Pro
+    litellm_params:
+      model: poe/gemini-3.1-pro
+      api_key: os.environ/POE_API_KEY
+
+  - model_name: Poe-Gemini-3.5-Flash
+    litellm_params:
+      model: poe/gemini-3.5-flash
+      api_key: os.environ/POE_API_KEY
+
+  # ── xAI, DeepSeek & MiniMax (via Poe, verified HTTP 200) ─────────────────────
+  - model_name: Poe-Grok-4.7
+    litellm_params:
+      model: poe/grok-4.7
+      api_key: os.environ/POE_API_KEY
+
+  - model_name: Poe-DeepSeek-V4-Pro
+    litellm_params:
+      model: poe/deepseek-v4-pro
+      api_key: os.environ/POE_API_KEY
+
+  - model_name: Poe-MiniMax-M3
+    litellm_params:
+      model: poe/minimax-m3
+      api_key: os.environ/POE_API_KEY
+
+  # ── Web Search Models (via Poe, verified HTTP 200) ───────────────────────────
+  - model_name: Poe-Perplexity-Sonar
+    litellm_params:
+      model: poe/perplexity-sonar
+      api_key: os.environ/POE_API_KEY
+
+  - model_name: Poe-Perplexity-Pro-Search
+    litellm_params:
+      model: poe/perplexity-pro-search
+      api_key: os.environ/POE_API_KEY
+
+  # ── Image & Video Generation (via Poe) ───────────────────────────────────────
+  - model_name: Poe-Nano-Banana-3
+    litellm_params:
+      model: poe/nano-banana-3
       api_key: os.environ/POE_API_KEY
 
   - model_name: Poe-Nano-Banana-2
@@ -55,9 +106,9 @@ model_list:
       model: poe/Nano-Banana-2
       api_key: os.environ/POE_API_KEY
 
-  - model_name: Poe-Hailuo-02
+  - model_name: Poe-Hailuo-02-Pro
     litellm_params:
-      model: poe/Hailuo-02
+      model: poe/hailuo-02-pro
       api_key: os.environ/POE_API_KEY
 
   - model_name: Poe-Veo-3.1
