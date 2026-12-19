@@ -45,6 +45,107 @@ endpoints:
       summarize: false
       forcePrompt: false
       modelDisplayLabel: "LiteLLM"
+      tokenConfig:
+        Gemini-3.8-Flash:
+          context: 1048576
+          prompt: 0
+          completion: 0
+        Gemini-3.1-Flash-Lite:
+          context: 1048576
+          prompt: 0
+          completion: 0
+        Gemini-3-Flash-Preview:
+          context: 1048576
+          prompt: 0
+          completion: 0
+        MiniMax-M4:
+          context: 1000000
+          prompt: 0
+          completion: 0
+        MiniMax-M3.1-Flash:
+          context: 1000000
+          prompt: 0
+          completion: 0
+        MiniMax-M3:
+          context: 1000000
+          prompt: 0
+          completion: 0
+        MiniMax-M2.7:
+          context: 204800
+          prompt: 0
+          completion: 0
+        MiniMax-M2.7-Highspeed:
+          context: 204800
+          prompt: 0
+          completion: 0
+        MiniMax-M2.5:
+          context: 204800
+          prompt: 0
+          completion: 0
+        MiniMax-M2.5-Highspeed:
+          context: 204800
+          prompt: 0
+          completion: 0
+        MiniMax-DeepSeek-Flash:
+          context: 128000
+          prompt: 0
+          completion: 0
+        Poe-Claude-Opus-4.8:
+          context: 1048576
+          prompt: 0
+          completion: 0
+        Poe-Claude-Opus-4.7:
+          context: 1048576
+          prompt: 0
+          completion: 0
+        Poe-Claude-Sonnet-5.5:
+          context: 1000000
+          prompt: 0
+          completion: 0
+        Poe-Claude-Haiku-5.5:
+          context: 1000000
+          prompt: 0
+          completion: 0
+        Poe-GPT-5.4:
+          context: 1050000
+          prompt: 0
+          completion: 0
+        Poe-GPT-5.4-Pro:
+          context: 1050000
+          prompt: 0
+          completion: 0
+        Poe-GPT-5.4-Mini:
+          context: 400000
+          prompt: 0
+          completion: 0
+        Poe-GPT-5.3-Codex:
+          context: 400000
+          prompt: 0
+          completion: 0
+        Poe-Gemini-3.1-Pro:
+          context: 1048576
+          prompt: 0
+          completion: 0
+        Poe-Gemini-3.5-Flash:
+          context: 1048576
+          prompt: 0
+          completion: 0
+        Poe-Grok-4.7:
+          context: 500000
+          prompt: 0
+          completion: 0
+        Poe-DeepSeek-V4-Pro:
+          context: 1048576
+          prompt: 0
+          completion: 0
+        Poe-Perplexity-Sonar:
+          context: 127000
+          prompt: 0
+          completion: 0
+        Poe-Perplexity-Pro-Search:
+          context: 127000
+          prompt: 0
+          completion: 0
 
 mcpServers:
   github:
@@ -59,6 +160,14 @@ mcpServers:
         sensitive: true
     timeout: 60000
     startup: false
+    chatMenu: true
+
+  notion:
+    title: "Notion"
+    description: "Offizieller Notion MCP-Server (OAuth)"
+    type: streamable-http
+    url: "https://mcp.notion.com/mcp"
+    timeout: 60000
     chatMenu: true
 
   searxng:
