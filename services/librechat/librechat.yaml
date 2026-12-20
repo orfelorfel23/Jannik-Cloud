@@ -10,6 +10,7 @@ modelSpecs:
     - "MiniMax"
     - "Gemini"
     - "Groq"
+    - "NVIDIA"
     - "1min"
     - "Poe"
     - "agents"
@@ -129,6 +130,49 @@ endpoints:
           prompt: 0
           completion: 0
         Groq-GPT-OSS-20B:
+          context: 131072
+          prompt: 0
+          completion: 0
+
+    - name: "NVIDIA"
+      apiKey: "${LITELLM_API_KEY}"
+      baseURL: "http://litellm:4000/v1"
+      models:
+        default:
+          - "NVIDIA-Nemotron-3.5-Super-120B"
+          - "NVIDIA-Qwen4-35B"
+          - "NVIDIA-Nemotron-3.5-Lightning-30B"
+          - "NVIDIA-Nemotron-3-Nano-Reasoning"
+          - "NVIDIA-Inkling-2-Small"
+          - "NVIDIA-Laguna-XS-2.1"
+        fetch: false
+      titleConvo: true
+      titleModel: "current_model"
+      summarize: false
+      forcePrompt: false
+      modelDisplayLabel: "NVIDIA"
+      tokenConfig:
+        NVIDIA-Nemotron-3.5-Super-120B:
+          context: 1000000
+          prompt: 0
+          completion: 0
+        NVIDIA-Qwen4-35B:
+          context: 1000000
+          prompt: 0
+          completion: 0
+        NVIDIA-Nemotron-3.5-Lightning-30B:
+          context: 262144
+          prompt: 0
+          completion: 0
+        NVIDIA-Nemotron-3-Nano-Reasoning:
+          context: 262144
+          prompt: 0
+          completion: 0
+        NVIDIA-Inkling-2-Small:
+          context: 131072
+          prompt: 0
+          completion: 0
+        NVIDIA-Laguna-XS-2.1:
           context: 131072
           prompt: 0
           completion: 0
