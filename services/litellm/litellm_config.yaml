@@ -15,6 +15,25 @@ model_list:
       model: gemini/gemini-3-flash-preview
       api_key: os.environ/GEMINI_API_KEY
 
+  # ── Groq (free tier, OpenAI-compatible — api.groq.com/openai/v1, verified HTTP 200)
+  - model_name: Groq-GPT-OSS-120B
+    litellm_params:
+      model: openai/openai/gpt-oss-120b
+      api_base: https://api.groq.com/openai/v1
+      api_key: os.environ/GROQ_API_KEY
+
+  - model_name: Groq-GPT-OSS-20B
+    litellm_params:
+      model: openai/openai/gpt-oss-20b
+      api_base: https://api.groq.com/openai/v1
+      api_key: os.environ/GROQ_API_KEY
+
+  - model_name: Groq-Qwen3.8-27B
+    litellm_params:
+      model: openai/qwen/qwen3.8-27b
+      api_base: https://api.groq.com/openai/v1
+      api_key: os.environ/GROQ_API_KEY
+
   # ── MiniMax (direct Token Plan — api.minimax.io, verified HTTP 200) ──────────
   - model_name: MiniMax-M4
     litellm_params:

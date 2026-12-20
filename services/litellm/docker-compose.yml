@@ -18,6 +18,7 @@ services:
       MINIMAX_API_KEY: ${MINIMAX_API_KEY}
       POE_API_KEY: ${POE_API_KEY}
       ONEMIN_API_KEY: ${ONEMIN_API_KEY}
+      GROQ_API_KEY: ${GROQ_API_KEY}
     healthcheck:
       test: ["CMD", "/app/.venv/bin/python3", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:4000/health/liveliness')"]
       interval: 30s

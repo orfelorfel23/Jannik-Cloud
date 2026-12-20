@@ -9,6 +9,7 @@ modelSpecs:
   addedEndpoints:
     - "MiniMax"
     - "Gemini"
+    - "Groq"
     - "1min"
     - "Poe"
     - "agents"
@@ -101,6 +102,34 @@ endpoints:
           completion: 0
         Gemini-3-Flash-Preview:
           context: 1048576
+          prompt: 0
+          completion: 0
+
+    - name: "Groq"
+      apiKey: "${LITELLM_API_KEY}"
+      baseURL: "http://litellm:4000/v1"
+      models:
+        default:
+          - "Groq-GPT-OSS-120B"
+          - "Groq-Qwen3.8-27B"
+          - "Groq-GPT-OSS-20B"
+        fetch: false
+      titleConvo: true
+      titleModel: "current_model"
+      summarize: false
+      forcePrompt: false
+      modelDisplayLabel: "Groq"
+      tokenConfig:
+        Groq-GPT-OSS-120B:
+          context: 131072
+          prompt: 0
+          completion: 0
+        Groq-Qwen3.8-27B:
+          context: 131072
+          prompt: 0
+          completion: 0
+        Groq-GPT-OSS-20B:
+          context: 131072
           prompt: 0
           completion: 0
 
