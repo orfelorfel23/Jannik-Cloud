@@ -1,74 +1,48 @@
 version: 1.3.13
 
+interface:
+  modelSelect: true
+
+modelSpecs:
+  enforce: false
+  prioritize: false
+  addedEndpoints:
+    - "MiniMax"
+    - "Gemini"
+    - "1min"
+    - "Poe"
+    - "agents"
+  list:
+    - name: "default-minimax-m3-1-flash"
+      label: "MiniMax-M3.1-Flash (Standard)"
+      description: "Standard-Modell (MiniMax Token Plan, 1M Kontext)"
+      default: true
+      preset:
+        endpoint: "MiniMax"
+        model: "MiniMax-M3.1-Flash"
+
 endpoints:
   custom:
-    - name: "LiteLLM"
+    - name: "MiniMax"
       apiKey: "${LITELLM_API_KEY}"
       baseURL: "http://litellm:4000/v1"
       models:
         default:
-          - "Gemini-3.8-Flash"
-          - "Gemini-3.1-Flash-Lite"
-          - "Gemini-3-Flash-Preview"
-          - "MiniMax-M4"
           - "MiniMax-M3.1-Flash"
+          - "MiniMax-M4"
           - "MiniMax-M3"
           - "MiniMax-M2.7"
           - "MiniMax-M2.7-Highspeed"
           - "MiniMax-M2.5"
           - "MiniMax-M2.5-Highspeed"
           - "MiniMax-DeepSeek-Flash"
-          - "1min-GPT-6.3-Astra"
-          - "1min-GPT-6.2-Sol"
-          - "1min-GPT-5.5"
-          - "1min-Qwen4-Max"
-          - "1min-Qwen3.8-Flash"
-          - "1min-Mistral-Large-4"
-          - "1min-Magistral-Medium"
-          - "1min-Kimi-K3.1-Pro"
-          - "1min-Kimi-K2.7-Code"
-          - "1min-GLM-5.3"
-          - "1min-Muse-Wonder"
-          - "Poe-Claude-Opus-4.8"
-          - "Poe-Claude-Opus-4.7"
-          - "Poe-Claude-Sonnet-5.5"
-          - "Poe-Claude-Haiku-5.5"
-          - "Poe-GPT-5.4"
-          - "Poe-GPT-5.4-Pro"
-          - "Poe-GPT-5.4-Mini"
-          - "Poe-GPT-5.3-Codex"
-          - "Poe-Gemini-3.1-Pro"
-          - "Poe-Gemini-3.5-Flash"
-          - "Poe-Grok-4.7"
-          - "Poe-DeepSeek-V4-Pro"
-          - "Poe-Perplexity-Sonar"
-          - "Poe-Perplexity-Pro-Search"
-          - "Poe-Nano-Banana-3"
-          - "Poe-Nano-Banana-2"
-          - "Poe-Hailuo-02-Pro"
-          - "Poe-Veo-3.1"
-          - "Poe-Runway-Gen-4.5"
-          - "Poe-Grok-Imagine-Video"
-          - "Poe-Seedance-2.0"
-        fetch: true
+        fetch: false
       titleConvo: true
       titleModel: "current_model"
       summarize: false
       forcePrompt: false
-      modelDisplayLabel: "LiteLLM"
+      modelDisplayLabel: "MiniMax"
       tokenConfig:
-        Gemini-3.8-Flash:
-          context: 1048576
-          prompt: 0
-          completion: 0
-        Gemini-3.1-Flash-Lite:
-          context: 1048576
-          prompt: 0
-          completion: 0
-        Gemini-3-Flash-Preview:
-          context: 1048576
-          prompt: 0
-          completion: 0
         MiniMax-M4:
           context: 1000000
           prompt: 0
@@ -101,6 +75,58 @@ endpoints:
           context: 128000
           prompt: 0
           completion: 0
+
+    - name: "Gemini"
+      apiKey: "${LITELLM_API_KEY}"
+      baseURL: "http://litellm:4000/v1"
+      models:
+        default:
+          - "Gemini-3.8-Flash"
+          - "Gemini-3.1-Flash-Lite"
+          - "Gemini-3-Flash-Preview"
+        fetch: false
+      titleConvo: true
+      titleModel: "current_model"
+      summarize: false
+      forcePrompt: false
+      modelDisplayLabel: "Gemini"
+      tokenConfig:
+        Gemini-3.8-Flash:
+          context: 1048576
+          prompt: 0
+          completion: 0
+        Gemini-3.1-Flash-Lite:
+          context: 1048576
+          prompt: 0
+          completion: 0
+        Gemini-3-Flash-Preview:
+          context: 1048576
+          prompt: 0
+          completion: 0
+
+    - name: "1min"
+      apiKey: "${LITELLM_API_KEY}"
+      baseURL: "http://litellm:4000/v1"
+      models:
+        default:
+          - "1min-GPT-6.3-Astra"
+          - "1min-GPT-6.2-Sol"
+          - "1min-GPT-5.5"
+          - "1min-Qwen4-Max"
+          - "1min-Qwen3.8-Flash"
+          - "1min-Mistral-Large-4"
+          - "1min-Magistral-Medium"
+          - "1min-Kimi-K3.1-Pro"
+          - "1min-Kimi-K2.7-Code"
+          - "1min-GLM-5.3"
+          - "1min-Muse-Wonder"
+        fetch: false
+      titleConvo: true
+      titleModel: "current_model"
+      summarize: false
+      forcePrompt: false
+      modelDisplayLabel: "1min.ai"
+      tokenConfig:
         1min-GPT-6.3-Astra:
           context: 400000
           prompt: 0
@@ -145,6 +171,40 @@ endpoints:
           context: 256000
           prompt: 0
           completion: 0
+
+    - name: "Poe"
+      apiKey: "${LITELLM_API_KEY}"
+      baseURL: "http://litellm:4000/v1"
+      models:
+        default:
+          - "Poe-Claude-Sonnet-5.5"
+          - "Poe-Claude-Opus-4.8"
+          - "Poe-Claude-Opus-4.7"
+          - "Poe-Claude-Haiku-5.5"
+          - "Poe-GPT-5.4"
+          - "Poe-GPT-5.4-Pro"
+          - "Poe-GPT-5.4-Mini"
+          - "Poe-GPT-5.3-Codex"
+          - "Poe-Gemini-3.1-Pro"
+          - "Poe-Gemini-3.5-Flash"
+          - "Poe-Grok-4.7"
+          - "Poe-DeepSeek-V4-Pro"
+          - "Poe-Perplexity-Sonar"
+          - "Poe-Perplexity-Pro-Search"
+          - "Poe-Nano-Banana-3"
+          - "Poe-Nano-Banana-2"
+          - "Poe-Hailuo-02-Pro"
+          - "Poe-Veo-3.1"
+          - "Poe-Runway-Gen-4.5"
+          - "Poe-Grok-Imagine-Video"
+          - "Poe-Seedance-2.0"
+        fetch: false
+      titleConvo: true
+      titleModel: "current_model"
+      summarize: false
+      forcePrompt: false
+      modelDisplayLabel: "Poe"
+      tokenConfig:
         Poe-Claude-Opus-4.8:
           context: 1048576
           prompt: 0
