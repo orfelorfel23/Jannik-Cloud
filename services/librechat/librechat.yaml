@@ -2,6 +2,10 @@ version: 1.3.13
 
 interface:
   modelSelect: true
+  mcpServers:
+    placeholder: "MCP Servers"
+    use: true
+    create: true
 
 modelSpecs:
   enforce: false
