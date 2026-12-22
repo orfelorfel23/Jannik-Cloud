@@ -345,7 +345,7 @@ mcpSettings:
 
 mcpServers:
   elevenlabs:
-    title: "ElevenLabs TTS (MP3)"
+    title: "ElevenLabs TTS MP3"
     description: "Wandelt Text über ElevenLabs in direkt herunterladbare MP3-Dateien um (21 verifizierte Stimmen)"
     type: streamable-http
     url: "http://librechat-elevenlabs-mcp:3090/mcp"
