@@ -335,7 +335,19 @@ endpoints:
           prompt: 0
           completion: 0
 
+mcpSettings:
+  allowedAddresses:
+    - "librechat-elevenlabs-mcp:3090"
+
 mcpServers:
+  elevenlabs:
+    title: "ElevenLabs TTS (MP3)"
+    description: "Wandelt Text über ElevenLabs in direkt herunterladbare MP3-Dateien um (21 verifizierte Stimmen)"
+    type: streamable-http
+    url: "http://librechat-elevenlabs-mcp:3090/mcp"
+    timeout: 120000
+    chatMenu: true
+
   github:
     type: streamable-http
     url: "https://api.githubcopilot.com/mcp/"

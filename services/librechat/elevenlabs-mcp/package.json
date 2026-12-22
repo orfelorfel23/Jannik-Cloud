@@ -1,0 +1,15 @@
+{
+  "name": "librechat-elevenlabs-mcp",
+  "version": "1.0.0",
+  "description": "Stateless Streamable HTTP MCP server for ElevenLabs TTS with downloadable MP3 links",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.0",
+    "express": "^5.1.0",
+    "zod": "^3.25.0"
+  }
+}

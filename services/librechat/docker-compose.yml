@@ -59,6 +59,31 @@ services:
     networks:
       - jannik-cloud-net
 
+  librechat-elevenlabs-mcp:
+    image: git.orfel.de/jannik/librechat-elevenlabs-mcp:latest
+    container_name: librechat-elevenlabs-mcp
+    restart: unless-stopped
+    environment:
+      PORT: "3090"
+      ELEVENLABS_API_KEY: ${ELEVENLABS_API_KEY}
+      PUBLIC_BASE_URL: https://chat.orfel.de
+      AUDIO_DIR: /data/tts
+      TTL_HOURS: "24"
+    volumes:
+      - /mnt/Jannik-Cloud-Volume-01/librechat/tts:/data/tts
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3090/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 128M
+    networks:
+      - jannik-cloud-net
+
 networks:
   jannik-cloud-net:
     external: true

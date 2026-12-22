@@ -26,3 +26,11 @@ To add more models, edit `librechat.yaml` and redeploy.
 ## Persistent Data
 - `/mnt/Jannik-Cloud-Volume-01/librechat/images`
 - `/mnt/Jannik-Cloud-Volume-01/librechat/logs`
+- `/mnt/Jannik-Cloud-Volume-01/librechat/tts` (temporäre MP3-Dateien von `librechat-elevenlabs-mcp`, automatische Löschung nach 24h)
+
+## ElevenLabs TTS MCP-Server (`librechat-elevenlabs-mcp`)
+- Eigenständiger Container (`git.orfel.de/jannik/librechat-elevenlabs-mcp:latest`) im internen Netzwerk (`http://librechat-elevenlabs-mcp:3090/mcp`).
+- Nutzt `ELEVENLABS_API_KEY` aus `.env` / `.env.age`.
+- Bietet zwei MCP-Tools in LibreChat: `list_elevenlabs_voices` (21 verifizierte Stimmen & 4 Modelle) und `text_to_speech` (erstellt MP3-Dateien und liefert Download-/Vorschau-Links).
+- Öffentliche Download-Route über Caddy: `https://chat.orfel.de/tts/<uuid>.mp3` (`?inline=1` zum direkten Anhören im Browser).
+- Generierte MP3-Dateien werden nach `TTL_HOURS` (Standard: `24` Stunden) automatisch gelöscht.

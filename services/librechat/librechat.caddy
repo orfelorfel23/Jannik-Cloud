@@ -1,3 +1,8 @@
 chat.orfel.de {
-	reverse_proxy librechat:3080
+	handle /tts/* {
+		reverse_proxy librechat-elevenlabs-mcp:3090
+	}
+	handle {
+		reverse_proxy librechat:3080
+	}
 }
