@@ -6,6 +6,8 @@ import zlib from 'node:zlib';
 const DIST_DIR = '/app/client/dist';
 const ASSETS_DIR = path.join(DIST_DIR, 'assets');
 const SW_PATH = path.join(DIST_DIR, 'sw.js');
+const SW_IMMEDIATE_ACTIVATE =
+  'self.addEventListener("install",()=>self.skipWaiting());self.addEventListener("activate",(e)=>e.waitUntil(self.clients.claim()));\n';
 
 const TARGET_LABELS = {
   com_ui_current_usage: '"MiniMax (5h)"',
@@ -89,6 +91,10 @@ function patchAssets() {
         updatedSw = nextSw;
         swUpdatedCount += 1;
       }
+    }
+
+    if (!updatedSw.startsWith(SW_IMMEDIATE_ACTIVATE)) {
+      updatedSw = SW_IMMEDIATE_ACTIVATE + updatedSw;
     }
 
     if (updatedSw !== originalSw) {

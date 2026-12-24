@@ -31,7 +31,7 @@ services:
       LIBRECHAT_CONFIG_PATH: /app/librechat.yaml
       ALLOW_REGISTRATION: "false"
       ALLOW_EMAIL_LOGIN: "true"
-      LIBRECHAT_CONFIG_REVISION: "2026-12-24-minimax-label-sw"
+      LIBRECHAT_CONFIG_REVISION: "2026-12-24-minimax-label-sw2"
     volumes:
       - /mnt/Jannik-Cloud-Volume-01/librechat/images:/app/client/public/images
       - /mnt/Jannik-Cloud-Volume-01/librechat/logs:/app/api/logs
