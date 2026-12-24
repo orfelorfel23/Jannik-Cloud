@@ -12,6 +12,7 @@ balance:
 
 interface:
   modelSelect: true
+  sidebarLabels: true
   mcpServers:
     placeholder: "MCP Servers"
     use: true
