@@ -34,3 +34,8 @@ To add more models, edit `librechat.yaml` and redeploy.
 - Bietet zwei MCP-Tools in LibreChat: `list_elevenlabs_voices` (21 verifizierte Stimmen & 4 Modelle) und `text_to_speech` (erstellt MP3-Dateien und liefert Download-/Vorschau-Links).
 - Öffentliche Download-Route über Caddy: `https://chat.orfel.de/tts/<uuid>.mp3` (`?inline=1` zum direkten Anhören im Browser).
 - Generierte MP3-Dateien werden nach `TTL_HOURS` (Standard: `24` Stunden) automatisch gelöscht.
+
+## MiniMax 5h-Limit Sidebar-Meter
+- In `librechat.yaml` ist `balance` mit `display: "percent"` sowie hohem `startBalance` (`1000000000`) und täglichem `reset` aktiviert, sodass die interne MongoDB-Balance-Prüfung keinen Chat blockiert (alle Modelle sind mit `prompt: 0` / `completion: 0` konfiguriert).
+- `librechat.caddy` leitet `GET /api/balance` per Rewrite auf `tokenwatch:3000/api/librechat/balance` um.
+- `TokenWatch` liefert dort die gecachten (15 s) MiniMax-5h-Verbrauchsdaten inkl. Reset-Zeitpunkt im `TBalanceResponse`-Format, sodass das native LibreChat-Sidebar-Meter (bzw. das Ring-Gauge-Icon bei eingeklappter Sidebar) nach jeder Nachricht live aktualisiert wird.

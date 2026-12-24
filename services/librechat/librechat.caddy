@@ -2,6 +2,10 @@ chat.orfel.de {
 	handle /tts/* {
 		reverse_proxy librechat-elevenlabs-mcp:3090
 	}
+	handle /api/balance {
+		rewrite * /api/librechat/balance
+		reverse_proxy tokenwatch:3000
+	}
 	handle {
 		reverse_proxy librechat:3080
 	}

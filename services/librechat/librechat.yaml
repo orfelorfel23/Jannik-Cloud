@@ -1,5 +1,15 @@
 version: 1.3.13
 
+balance:
+  enabled: true
+  startBalance: 1000000000
+  autoRefillEnabled: true
+  refillIntervalValue: 1
+  refillIntervalUnit: "days"
+  refillAmount: 1000000000
+  refillMode: "reset"
+  display: "percent"
+
 interface:
   modelSelect: true
   mcpServers:
@@ -336,6 +346,34 @@ endpoints:
           completion: 0
         Poe-Perplexity-Pro-Search:
           context: 127000
+          prompt: 0
+          completion: 0
+        Poe-Nano-Banana-3:
+          context: 128000
+          prompt: 0
+          completion: 0
+        Poe-Nano-Banana-2:
+          context: 128000
+          prompt: 0
+          completion: 0
+        Poe-Hailuo-02-Pro:
+          context: 128000
+          prompt: 0
+          completion: 0
+        Poe-Veo-3.1:
+          context: 128000
+          prompt: 0
+          completion: 0
+        Poe-Runway-Gen-4.5:
+          context: 128000
+          prompt: 0
+          completion: 0
+        Poe-Grok-Imagine-Video:
+          context: 128000
+          prompt: 0
+          completion: 0
+        Poe-Seedance-2.0:
+          context: 128000
           prompt: 0
           completion: 0
 
