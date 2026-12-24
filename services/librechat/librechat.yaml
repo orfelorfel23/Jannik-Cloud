@@ -38,6 +38,8 @@ modelSpecs:
         model: "MiniMax-M3.1-Flash"
 
 endpoints:
+  allowedAddresses:
+    - "litellm:4000"
   custom:
     - name: "MiniMax"
       apiKey: "${LITELLM_API_KEY}"

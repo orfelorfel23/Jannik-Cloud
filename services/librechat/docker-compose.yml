@@ -1,6 +1,6 @@
 services:
   librechat:
-    image: ghcr.io/danny-avila/librechat:latest
+    image: registry.librechat.ai/librechat-ai/librechat-dev:latest
     container_name: librechat
     restart: unless-stopped
     ports:
@@ -30,7 +30,7 @@ services:
       LIBRECHAT_CONFIG_PATH: /app/librechat.yaml
       ALLOW_REGISTRATION: "false"
       ALLOW_EMAIL_LOGIN: "true"
-      LIBRECHAT_CONFIG_REVISION: "2026-12-24-minimax-balance-meter"
+      LIBRECHAT_CONFIG_REVISION: "2026-12-24-librechat-dev-registry"
     volumes:
       - /mnt/Jannik-Cloud-Volume-01/librechat/images:/app/client/public/images
       - /mnt/Jannik-Cloud-Volume-01/librechat/logs:/app/api/logs
