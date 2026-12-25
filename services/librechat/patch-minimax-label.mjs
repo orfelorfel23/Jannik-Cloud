@@ -23,6 +23,12 @@ const REPLACEMENTS = Object.entries(TARGET_LABELS).flatMap(([key, label]) => [
   { regex: new RegExp(`(\\b${key}:\\(\\)=>)[A-Za-z0-9_$]+`, 'g'), replacement: `$1${label}` },
   // Rolldown object property (locale-*.js): com_ui_usage:QN,
   { regex: new RegExp(`(\\b${key}:)[A-Za-z0-9_$]+(?=[,}])`, 'g'), replacement: `$1${label}` },
+]).concat([
+  // Poll /api/balance every 60s while tab is active (even during long streaming turns)
+  {
+    regex: /(\(\)=>[A-Za-z0-9_$]+\.getUserBalance\(\),\{refetchOnWindowFocus:!0,refetchOnReconnect:!0,refetchOnMount:!0,)(?!refetchInterval:)/g,
+    replacement: '$1refetchInterval:6e4,',
+  },
 ]);
 
 function escapeRegExp(str) {
