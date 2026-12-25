@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+TTS_DIR="/mnt/Jannik-Cloud-Volume-01/librechat/tts"
+mkdir -p "${TTS_DIR}"
+chown -R 10001:10001 "${TTS_DIR}" 2>/dev/null || true
+echo "[librechat] Initialized TTS directory ownership (10001:10001)."

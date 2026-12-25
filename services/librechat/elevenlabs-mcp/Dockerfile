@@ -7,7 +7,12 @@ RUN npm install --omit=dev
 
 COPY server.mjs ./
 
-RUN mkdir -p /data/tts
+RUN addgroup -g 10001 -S appgroup \
+    && adduser -u 10001 -S appuser -G appgroup \
+    && mkdir -p /data/tts \
+    && chown -R appuser:appgroup /app /data/tts
+
+USER appuser
 
 EXPOSE 3090
 
