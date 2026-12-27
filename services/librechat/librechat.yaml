@@ -415,6 +415,16 @@ mcpServers:
     timeout: 60000
     chatMenu: true
 
+  outline:
+    title: "Outline"
+    description: "Offizieller Outline Wiki MCP-Server (OAuth)"
+    type: streamable-http
+    url: "https://outline.orfel.de/mcp"
+    requiresOAuth: true
+    startup: false
+    timeout: 60000
+    chatMenu: true
+
   searxng:
     type: stdio
     command: npx
