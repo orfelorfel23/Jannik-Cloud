@@ -6,6 +6,10 @@ chat.orfel.de {
 		rewrite * /api/librechat/balance
 		reverse_proxy tokenwatch:3000
 	}
+	handle /api/poe-balance {
+		rewrite * /api/librechat/poe-balance
+		reverse_proxy tokenwatch:3000
+	}
 	handle {
 		reverse_proxy librechat:3080
 	}

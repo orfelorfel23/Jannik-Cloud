@@ -40,6 +40,7 @@ To add more models, edit `librechat.yaml` and redeploy.
 - `librechat.caddy` leitet `GET /api/balance` per Rewrite auf `tokenwatch:3000/api/librechat/balance` um.
 - `TokenWatch` liefert dort die gecachten (15 s) MiniMax-5h-Verbrauchsdaten inkl. Reset-Zeitpunkt im `TBalanceResponse`-Format, sodass das native LibreChat-Sidebar-Meter (bzw. das Ring-Gauge-Icon bei eingeklappter Sidebar) nach jeder Nachricht live aktualisiert wird.
 - `patch-minimax-label.mjs` wird beim Container-Start ausgeführt, setzt die Balance-Labels (`com_ui_current_usage` / `com_ui_usage`) in den gebauten Frontend-Assets (inkl. `.gz`/`.br` und `sw.js`-Revision) auf `MiniMax (5h)` und aktiviert ein 60-Sekunden-`refetchInterval` für `/api/balance`, damit der Verbrauch auch während langer Agent-Läufe mitläuft.
+- Zusätzlich ergänzt `patch-minimax-label.mjs` eine zweite Sidebar-Karte **`Poe (Tag)`** direkt unter `MiniMax (5h)` über `GET /api/poe-balance` (Caddy-Rewrite auf `tokenwatch:3000/api/librechat/poe-balance`), die ausschließlich das tägliche **75.000-Punkte-Budget** (`0–100 %`, gedeckelt) anzeigt — bei 100 % voll/rot, ohne Poe zu blockieren.
 
 ## Outline Wiki MCP-Server (`outline`)
 - Nutzt den eingebauten, offiziellen MCP-Server von Outline unter `https://outline.orfel.de/mcp` (`streamable-http`).
