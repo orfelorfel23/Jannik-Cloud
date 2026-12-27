@@ -12,9 +12,10 @@
 
 ## Setup
 1. Run `bash generate-env.sh`
-2. Replace `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in `.env` with real values
-3. Re-encrypt: `age -r "$(cat ../../keys/age-public-key.txt)" -o .env.age .env`
-4. Commit `.env.age`
+2. Create an OAuth2 application in Gitea (`https://git.orfel.de/user/settings/applications`) with redirect URI `https://outline.orfel.de/auth/oidc.callback`
+3. Replace `OIDC_CLIENT_ID` and `OIDC_CLIENT_SECRET` in `.env` with the real values from Gitea
+4. Re-encrypt: `age -r "$(cat ../../keys/age-public-key.txt)" -o .env.age .env`
+5. Commit `.env.age`
 
 ## Persistent Data
 `/mnt/Jannik-Cloud-Volume-01/outline/`
