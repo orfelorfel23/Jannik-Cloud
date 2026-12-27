@@ -51,3 +51,16 @@ To add more models, edit `librechat.yaml` and redeploy.
 - Nutzt den eingebauten, offiziellen MCP-Server von Baserow unter `https://br.orfel.de/mcp` (`streamable-http`).
 - Authentifizierung erfolgt per OAuth 2.1 mit PKCE (`S256`) und Dynamic Client Registration (`/oauth/register/`) — kein zusätzlicher Container und kein API-Key in `.env` nötig.
 - In `librechat.yaml` mit `requiresOAuth: true` und `startup: false` konfiguriert, damit die OAuth-Erkennung beim Deploy während des Caddy-Wartungsmodus nicht fehlschlägt und erst bei Bedarf stattfindet.
+
+## Gitea MCP-Server (`gitea` / `librechat-gitea-mcp`)
+- Nutzt das offizielle Image `docker.gitea.com/gitea-mcp-server:latest` als internen Sidecar (`http://librechat-gitea-mcp:8080/mcp`) gegen `http://gitea:3000`.
+- Kein zentraler Token in `.env`: Jeder Nutzer hinterlegt sein eigenes Personal Access Token (`https://git.orfel.de/user/settings/applications`) über `customUserVars` (`GITEA_PAT`).
+- In `librechat.yaml` mit `startup: false` konfiguriert und über `mcpSettings.allowedAddresses` freigegeben.
+
+## ntfy Push-Benachrichtigungen (`ntfy`)
+- Läuft per `stdio` (`npx -y ntfy-me-mcp`) gegen das interne `http://ntfy:80` (`ntfy.orfel.de`).
+- Jeder Nutzer hinterlegt sein persönliches Standard-Topic über `customUserVars` (`NTFY_TOPIC`); mit `NTFY_ALLOW_TOPIC_OVERRIDE=true` können bei Bedarf auch andere Topics adressiert werden.
+
+## Web Fetch (`web-fetch`) & Context7 (`context7`)
+- `web-fetch` läuft per `stdio` (`npx -y mcp-fetch-server`) und liest Webseiten als Markdown, Readability-Artikel, Text, HTML, JSON sowie YouTube-Transkripte aus (mit integriertem SSRF-Schutz).
+- `context7` nutzt den offiziellen Remote-Endpunkt `https://mcp.context7.com/mcp` (`streamable-http`, anonym ohne API-Key nutzbar) für aktuelle Library- und Framework-Dokumentationen.

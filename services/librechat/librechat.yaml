@@ -383,15 +383,24 @@ endpoints:
 mcpSettings:
   allowedAddresses:
     - "librechat-elevenlabs-mcp:3090"
+    - "librechat-gitea-mcp:8080"
 
 mcpServers:
   baserow:
     title: "Baserow"
-    description: "Offizieller Baserow MCP-Server (OAuth)"
+    description: "Offizieller Baserow MCP-Server (OAuth) – Datenbanken und Tabellen auf br.orfel.de lesen und bearbeiten"
     type: streamable-http
     url: "https://br.orfel.de/mcp"
     requiresOAuth: true
     startup: false
+    timeout: 60000
+    chatMenu: true
+
+  context7:
+    title: "Context7 Docs"
+    description: "Liefert aktuelle, versionsgenaue Dokumentation und Codebeispiele zu Bibliotheken und Frameworks"
+    type: streamable-http
+    url: "https://mcp.context7.com/mcp"
     timeout: 60000
     chatMenu: true
 
@@ -403,7 +412,25 @@ mcpServers:
     timeout: 120000
     chatMenu: true
 
+  gitea:
+    title: "Gitea"
+    description: "Greift mit eigenem Token auf private Repositories, Dateien, Issues und Pull Requests auf git.orfel.de zu"
+    type: streamable-http
+    url: "http://librechat-gitea-mcp:8080/mcp"
+    headers:
+      Authorization: "Bearer {{GITEA_PAT}}"
+    customUserVars:
+      GITEA_PAT:
+        title: "Gitea Access Token"
+        description: "Personal Access Token von https://git.orfel.de/user/settings/applications"
+        sensitive: true
+    timeout: 60000
+    startup: false
+    chatMenu: true
+
   github:
+    title: "GitHub"
+    description: "Greift mit eigenem Personal Access Token auf GitHub-Repositories, Issues und Pull Requests zu"
     type: streamable-http
     url: "https://api.githubcopilot.com/mcp/"
     headers:
@@ -419,15 +446,36 @@ mcpServers:
 
   notion:
     title: "Notion"
-    description: "Offizieller Notion MCP-Server (OAuth)"
+    description: "Offizieller Notion MCP-Server (OAuth) – Seiten und Datenbanken in Notion durchsuchen und bearbeiten"
     type: streamable-http
     url: "https://mcp.notion.com/mcp"
     timeout: 60000
     chatMenu: true
 
+  ntfy:
+    title: "ntfy Benachrichtigungen"
+    description: "Sendet und liest Push-Benachrichtigungen über ntfy.orfel.de direkt ans Handy oder den Desktop"
+    type: stdio
+    command: npx
+    args:
+      - "-y"
+      - "ntfy-me-mcp"
+    env:
+      NTFY_URL: "http://ntfy:80"
+      NTFY_TOPIC: "{{NTFY_TOPIC}}"
+      NTFY_ALLOW_TOPIC_OVERRIDE: "true"
+    customUserVars:
+      NTFY_TOPIC:
+        title: "ntfy Standard-Topic"
+        description: "Dein persönliches Topic auf https://ntfy.orfel.de (in der ntfy-App abonnieren)"
+        sensitive: false
+    timeout: 60000
+    startup: false
+    chatMenu: true
+
   outline:
     title: "Outline"
-    description: "Offizieller Outline Wiki MCP-Server (OAuth)"
+    description: "Offizieller Outline Wiki MCP-Server (OAuth) – Wiki-Artikel auf outline.orfel.de suchen, lesen und bearbeiten"
     type: streamable-http
     url: "https://outline.orfel.de/mcp"
     requiresOAuth: true
@@ -436,6 +484,8 @@ mcpServers:
     chatMenu: true
 
   searxng:
+    title: "SearXNG Websuche"
+    description: "Durchsucht das Web datenschutzfreundlich über die eigene SearXNG-Metasuchmaschine"
     type: stdio
     command: npx
     args:
@@ -443,5 +493,16 @@ mcpServers:
       - "mcp-searxng"
     env:
       SEARXNG_URL: "http://searxng:8080"
+    timeout: 60000
+    chatMenu: true
+
+  web-fetch:
+    title: "Web Fetch"
+    description: "Liest Webseiten als sauberes Markdown, Artikeltext, HTML oder JSON sowie YouTube-Transkripte aus"
+    type: stdio
+    command: npx
+    args:
+      - "-y"
+      - "mcp-fetch-server"
     timeout: 60000
     chatMenu: true
