@@ -37,7 +37,7 @@ const POE_METER_SNIPPET = `${POE_METER_MARKER}
     var pct = Math.min(100, Math.max(0, Math.round(Number(d.percent) || 0)));
     var dailyLimit = Number(d.dailyLimit) || 75000;
     var usedCapped = Math.min(dailyLimit, Math.max(0, Number(d.usedCapped) || 0));
-    var remaining = Math.max(0, Number(d.remainingDaily) || 0);
+    var todayUsed = Math.max(0, Number(d.todayUsed) || 0);
     var available = Math.max(0, Number(d.available) || 0);
     var resetClock = formatClock(d.nextResetIso);
     var toneColor = pct >= 100 ? '#ef4444' : pct >= 90 ? '#f59e0b' : 'currentColor';
@@ -54,13 +54,9 @@ const POE_METER_SNIPPET = `${POE_METER_MARKER}
       barEl.style.backgroundColor = toneColor;
     }
     if (subEl) {
-      if (remaining <= 0) {
-        subEl.textContent = 'Tagesbudget verbraucht · Reset ' + resetClock;
-        subEl.style.color = '#ef4444';
-      } else {
-        subEl.textContent = formatNum(remaining) + ' Pkt. übrig · Reset ' + resetClock;
-        subEl.style.color = '';
-      }
+      subEl.textContent =
+        formatNum(todayUsed) + ' / ' + formatNum(dailyLimit) + ' Punkte verbraucht · Reset ' + resetClock;
+      subEl.style.color = pct >= 100 ? '#ef4444' : '';
     }
     card.title =
       'Poe Tagesbudget (' + formatNum(dailyLimit) + '/Tag): ' +
