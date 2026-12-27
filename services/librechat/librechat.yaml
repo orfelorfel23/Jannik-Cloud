@@ -385,6 +385,16 @@ mcpSettings:
     - "librechat-elevenlabs-mcp:3090"
 
 mcpServers:
+  baserow:
+    title: "Baserow"
+    description: "Offizieller Baserow MCP-Server (OAuth)"
+    type: streamable-http
+    url: "https://br.orfel.de/mcp"
+    requiresOAuth: true
+    startup: false
+    timeout: 60000
+    chatMenu: true
+
   elevenlabs:
     title: "ElevenLabs TTS MP3"
     description: "Wandelt Text über ElevenLabs in direkt herunterladbare MP3-Dateien um (21 verifizierte Stimmen)"

@@ -46,3 +46,8 @@ To add more models, edit `librechat.yaml` and redeploy.
 - Nutzt den eingebauten, offiziellen MCP-Server von Outline unter `https://outline.orfel.de/mcp` (`streamable-http`).
 - Authentifizierung erfolgt per OAuth 2.1 mit PKCE (`S256`) und Dynamic Client Registration (`/oauth/register`) — kein zusätzlicher Container und kein API-Key in `.env` nötig.
 - In `librechat.yaml` mit `requiresOAuth: true` und `startup: false` konfiguriert, damit die OAuth-Erkennung beim Deploy während des Caddy-Wartungsmodus nicht fehlschlägt und erst bei Bedarf stattfindet.
+
+## Baserow MCP-Server (`baserow`)
+- Nutzt den eingebauten, offiziellen MCP-Server von Baserow unter `https://br.orfel.de/mcp` (`streamable-http`).
+- Authentifizierung erfolgt per OAuth 2.1 mit PKCE (`S256`) und Dynamic Client Registration (`/oauth/register/`) — kein zusätzlicher Container und kein API-Key in `.env` nötig.
+- In `librechat.yaml` mit `requiresOAuth: true` und `startup: false` konfiguriert, damit die OAuth-Erkennung beim Deploy während des Caddy-Wartungsmodus nicht fehlschlägt und erst bei Bedarf stattfindet.
